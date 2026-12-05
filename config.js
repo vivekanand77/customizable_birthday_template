@@ -18,7 +18,7 @@ window.CONFIG = {
   },
 
   // Media file paths (drop your own files into assets/ and update the filenames below)
-  music: 'assets/music/birthday.mp4',
+  music: 'assets/music/birthday.mp3',
   heroPhoto: 'assets/hero-character.jpg', // Uses knitted character with interactive eyes; swap for any photo path if desired.
   letterPhoto: 'assets/photos/photo-12.jpg',
   photos: [

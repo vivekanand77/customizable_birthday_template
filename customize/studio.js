@@ -635,7 +635,7 @@
         URL.revokeObjectURL(activeAudioObjectUrl);
         activeAudioObjectUrl = '';
       }
-      state.music = base.music || 'assets/music/birthday.mp4';
+      state.music = base.music || 'assets/music/birthday.mp3';
       delete state.musicName;
       await idbPutMusic(null);
       await syncDraft(true);
@@ -696,7 +696,7 @@
     delete clean.supabase;
     if (clean.heroPhoto && clean.heroPhoto.startsWith('data:')) clean.heroPhoto = base.heroPhoto || 'assets/hero-character.jpg';
     if (clean.letterPhoto && clean.letterPhoto.startsWith('data:')) clean.letterPhoto = base.letterPhoto || 'assets/photos/photo-12.jpg';
-    if (clean.music && (clean.music.startsWith('data:') || clean.music === '__IDB_MUSIC__')) clean.music = base.music || 'assets/music/birthday.mp4';
+    if (clean.music && (clean.music.startsWith('data:') || clean.music === '__IDB_MUSIC__')) clean.music = base.music || 'assets/music/birthday.mp3';
     clean.photos = (clean.photos || []).filter((p) => !p.startsWith('data:'));
     if (!clean.photos.length && Array.isArray(base.photos)) clean.photos = base.photos;
     const bytes = new TextEncoder().encode(JSON.stringify(clean));

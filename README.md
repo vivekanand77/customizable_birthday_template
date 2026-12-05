@@ -6,7 +6,7 @@ A static, independently implemented website inspired by your supplied HTML and s
 2. **Guided Studio (Recommended):** Open `customize/index.html` (or visit `#customize` / `?customize` on `index.html`, or `/customize/` when hosted) to step through every question, check all lines, upload photos & music, preview live, and download an updated `config.js`.
 3. **Manual Editing:** Or open `config.js` in a text editor and edit the recipient name, sender, birthday date, passcode, memories, quotes, wishes, and asset filenames directly.
 3. Replace the twelve sample images in `assets/photos/` with your own images using the same filenames, or update the `photos` array. Use images you have permission to share; sample images were extracted from your saved reference and are for local design reference only. Remove any you do not have permission to publish.
-4. Put your own licensed music at `assets/music/birthday.mp4` (or `.mp3`), or change `music` in config. Music is optional and generally requires a user gesture in browsers.
+4. Put your own licensed music at `assets/music/birthday.mp3`, or change `music` in config. Music is optional and generally requires a user gesture in browsers.
 5. Set `preview: false` to enable countdown and passcode. For testing the passcode, temporarily set a date in the past. The example date is November 8, 2027 at midnight IST; replace it with the actual date.
 6. Deploy the folder to any static host (GitHub Pages, Netlify or Vercel); no build command is required. Keep all files and folders together.
 
