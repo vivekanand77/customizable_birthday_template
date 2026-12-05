@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Birthday Experience Studio — Customize</title>
+  <script>if (!location.pathname.endsWith('/') && !/\.html?$/i.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="../config.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__dot"></span>
+      <div>
+        <small>PERSONALIZATION STUDIO</small>
+        <h1>Customize Your Experience</h1>
+      </div>
+    </div>
+
+    <nav class="topbar__steps" id="step-nav" aria-label="Customization steps"></nav>
+
+    <div class="topbar__actions">
+      <a class="btn btn--ghost" href="../index.html">View Live Site</a>
+      <button class="btn btn--ghost" id="btn-full-preview" type="button">Full Preview</button>
+      <button class="btn btn--gold" id="btn-jump-export" type="button">Save &amp; Export</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Guided Questionnaire -->
+    <section class="editor" aria-label="Step-by-step editor">
+      <div class="editor__progress"><i id="progress-fill"></i></div>
+
+      <div class="editor__body" id="step-container"></div>
+
+      <footer class="editor__footer">
+        <button class="btn btn--ghost" id="btn-prev" type="button">← Previous</button>
+        <span class="editor__counter" id="step-counter">Step 1 of 7</span>
+        <button class="btn btn--gold" id="btn-next" type="button">Next Step →</button>
+      </footer>
+    </section>
+
+    <!-- Right Live Preview -->
+    <aside class="preview" aria-label="Live preview">
+      <div class="preview__toolbar">
+        <small>LIVE PREVIEW</small>
+        <div class="preview__devices">
+          <button class="chip is-active" data-device="desktop" type="button">Desktop</button>
+          <button class="chip" data-device="mobile" type="button">Mobile</button>
+          <button class="chip" id="btn-refresh-preview" type="button">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="preview__stage" id="preview-stage">
+        <iframe id="preview-frame" title="Live Birthday Website Preview" src="../index.html?previewFrame=1"></iframe>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

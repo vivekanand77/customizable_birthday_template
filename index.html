@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;900&family=Inter:wght@300;400;500;600;900&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="noise-bg" aria-hidden="true"></div>
+
+  <!-- Async Route Loader (only shown when fetching a shared ?id= link) -->
+  <div id="route-loader" class="route-loader" hidden>
+    <p id="route-status">PREPARING YOUR SURPRISE...</p>
+    <a id="route-cta" class="gate-btn" href="customize/index.html" hidden>CREATE A BIRTHDAY SITE</a>
+  </div>
+
+  <!-- Ceremonial Intro / Countdown / Passcode Gate -->
+  <div id="gate" class="gate" hidden>
+    <div class="gate-corners" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <svg class="gate-heart-bg" viewBox="0 0 100 90" aria-hidden="true">
+      <path d="M50 84C50 84 8 56 8 28C8 14 19 4 32 4C40.5 4 47.5 9 50 15C52.5 9 59.5 4 68 4C81 4 92 14 92 28C92 56 50 84 50 84Z" />
+    </svg>
+    <div class="gate-side-label" aria-hidden="true"><span data-name></span>'S BIRTHDAY</div>
+
+    <div class="gate-inner">
+      <div class="gate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 14.8 3.5 8.8A4.8 4.8 0 0 1 12 5.9a4.8 4.8 0 0 1 8.5 2.9c0 6-8.5 11.7-8.5 11.7Z"/></svg>
+      </div>
+
+      <div id="countdown" hidden>
+        <small class="eyebrow">A MOMENT MADE FOR YOU</small>
+        <h1>Something special<br>is waiting.</h1>
+        <p class="gate-sub">Until your day begins</p>
+        <div id="clock"></div>
+      </div>
+
+      <form id="unlock" hidden>
+        <small class="eyebrow">A MOMENT MADE FOR YOU</small>
+        <h1>Unlock Your Day</h1>
+        <p class="gate-sub">Enter your four-digit key</p>
+        <input id="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" aria-label="Four digit passcode" required>
+        <small id="hint" class="gate-hint"></small>
+        <button type="submit" class="gate-btn">UNLOCK SURPRISE</button>
+        <p id="error" role="status"></p>
+      </form>
+
+      <div id="ready-curtain" hidden>
+        <small class="eyebrow">A LITTLE SOMETHING FOR YOU</small>
+        <h1>Are You Ready?</h1>
+        <p class="gate-sub">Turn up the volume, take a breath, and let the magic begin.</p>
+        <button id="ready-btn" type="button" class="gate-btn">I'M READY</button>
+      </div>
+    </div>
+
+    <small class="gate-foot">WITH LOVE, ALWAYS</small>
+  </div>
+
+  <!-- Main Experience -->
+  <main id="experience" hidden>
+    <button id="music" class="music" type="button" aria-label="Play music">
+      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="music-label">Sound off</span>
+    </button>
+    <audio id="audio" loop preload="none"></audio>
+
+    <!-- 1. Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero__media" id="hero-media">
+        <div class="hero__character" id="hero-character">
+          <img id="hero-photo" src="assets/hero-character.jpg" alt="Cute knitted birthday character holding a heart">
+          <div class="hero-eye hero-eye--left" aria-hidden="true"><i class="hero-pupil" id="pupil-left"></i></div>
+          <div class="hero-eye hero-eye--right" aria-hidden="true"><i class="hero-pupil" id="pupil-right"></i></div>
+        </div>
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__spotlight" aria-hidden="true"></div>
+
+      <div class="hero__grid">
+        <header class="hero__lockup">
+          <small class="hero__kicker" id="hero-kicker">TO SOMEONE SPECIAL, ON THEIR SPECIAL DAY</small>
+          <p class="hero__greeting" aria-hidden="true"><span>happy</span> <span>birthday,</span></p>
+          <h1 class="hero__name"><span data-name></span></h1>
+        </header>
+
+        <div class="hero__tag-left"><span class="hero__tag" id="hero-tag-date"></span></div>
+        <div class="hero__tag-right"><span class="hero__tag" id="hero-tag-right">always you</span></div>
+
+        <div class="hero__left">
+          <p class="hero__line" id="hero-left-line">i keep you in<br>my heart</p>
+          <ul class="hero__words" id="hero-left-words" aria-label="Forever words">
+            <li><i class="hero__dot"></i><span>Us</span></li>
+            <li><i class="hero__dot"></i><span>Always</span></li>
+            <li><i class="hero__dot"></i><span>Ours</span></li>
+            <li><i class="hero__dot"></i><span>Forever</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__right">
+          <p class="hero__line" id="hero-right-line">no one else can<br>hold you like this*</p>
+          <p class="hero__note" id="hero-side-note">Every quiet moment with you stays.</p>
+        </div>
+
+        <p class="hero__quote" id="intro"></p>
+
+        <a class="hero__scroll" href="#letter" aria-label="Scroll to discover">
+          <span>SCROLL</span>
+          <i class="hero__scroll-line" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <canvas id="hero-confetti" class="hero__confetti" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- 2. Editorial Note & Seven Things -->
+    <section class="letter cream" id="letter">
+      <div class="letter__grid-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      <aside class="letter__aside">
+        <div class="eyebrow-row"><i class="hairline"></i><small id="letter-kicker">A NOTE FROM MY HEART</small></div>
+        <h2 class="mask-heading">To <span data-name></span> <span class="letter__dash">—</span></h2>
+
+        <div class="letter__portrait-wrap">
+          <figure class="letter__figure">
+            <img id="letter-photo" alt="A cherished moment">
+            <span class="letter__badge">US</span>
+          </figure>
+          <div class="letter__progress" aria-hidden="true">
+            <div class="letter__track"><i id="letter-progress-bar"></i></div>
+            <span id="letter-count">07</span>
+          </div>
+        </div>
+
+        <div class="letter__signoff">
+          <small class="eyebrow-muted">WITH ALL MY HEART</small>
+          <p class="letter__closing-script">Always yours.</p>
+          <small id="sender" class="letter__sender"></small>
+        </div>
+      </aside>
+
+      <div class="letter__body">
+        <div class="letter__body-head">
+          <small>THINGS I ADORE</small>
+          <small id="date"></small>
+        </div>
+        <div id="memories" class="letter__memories"></div>
+      </div>
+    </section>
+
+    <!-- 3. Curved Loop-de-Loop Photo Ribbon -->
+    <section class="ribbon cream" id="ribbon">
+      <div class="ribbon-stage">
+        <div class="ribbon-world" id="ribbon-world" aria-hidden="true">
+          <svg class="ribbon-svg" viewBox="0 0 996 330" fill="none">
+            <path id="ribbon-path" d="M 1 209.434 C 58.5872 255.935 387.926 325.938 482.583 209.434 C 600.905 63.8051 525.516 -43.2211 427.332 19.9613 C 329.149 83.1436 352.902 242.723 515.041 267.302 C 644.752 286.966 943.56 181.94 995 156.5" />
+          </svg>
+          <div id="film" class="film"></div>
+        </div>
+
+        <div class="ribbon-title">
+          <small id="ribbon-date" class="eyebrow-muted"></small>
+          <h2 class="mask-heading">Happy<br>Birthday<br><span data-name></span></h2>
+          <i class="hairline-gold"></i>
+          <p id="ribbon-subtitle">May this year bring you closer to everything you're chasing.</p>
+        </div>
+
+        <div class="ribbon-footer">
+          <i class="ribbon-rule"></i>
+          <small>MADE FOR YOU</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Photographic Record (Staggered 4-Column Parallax Masonry) -->
+    <section class="gallery dark" id="gallery-section">
+      <div class="section-head">
+        <small class="eyebrow-gold">FRAMES WE KEEP</small>
+        <h2 class="mask-heading">Our Story, Frame by Frame</h2>
+        <i class="hairline-gold"></i>
+        <p class="section-lead">A collection of small moments that made our big story. Every frame holds a memory.</p>
+      </div>
+      <div id="gallery" class="gallery-columns"></div>
+    </section>
+
+    <!-- 5. Moments with You (Interactive Expanding Accordion) -->
+    <section class="chapters" id="chapters">
+      <div class="chapters__edge-label" aria-hidden="true">ETERNAL CHAPTERS</div>
+      <div class="section-head">
+        <small class="eyebrow-gold">OUR LITTLE STORY</small>
+        <h2 class="mask-heading">Moments with You</h2>
+        <i class="hairline-gold"></i>
+      </div>
+      <div id="panels" class="panels"></div>
+      <div class="chapters__pullquote">
+        <span aria-hidden="true">”</span>
+        <p id="chapter-quote">“The sun took its time going down that evening, as if it didn't want to stop looking at you either.”</p>
+        <small id="chapter-meta" class="eyebrow-gold"></small>
+      </div>
+    </section>
+
+    <!-- 6. Voices of Our Hearts (Dual Opposite-Direction Marquee) -->
+    <section class="quotes" id="quotes-section">
+      <div class="section-head">
+        <small class="eyebrow-gold">WORDS THAT STAYED</small>
+        <h2 class="mask-heading">Voices of our Hearts</h2>
+      </div>
+      <div class="marquee-stack">
+        <div class="quote-window">
+          <div id="quotes-row-1" class="quote-track quote-track--left"></div>
+        </div>
+        <div class="quote-window">
+          <div id="quotes-row-2" class="quote-track quote-track--right"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. The Universe of Us (Crowd Canvas Interlude) -->
+    <section class="universe cream" id="universe">
+      <div class="universe__copy">
+        <h2 class="mask-heading" id="universe-title">In a world full of people,</h2>
+        <p class="universe__subline" id="universe-subtitle">mine eyes would only ever search for you.</p>
+      </div>
+      <canvas id="crowd-canvas" class="universe__canvas" aria-hidden="true"></canvas>
+      <small class="universe__kicker">THE UNIVERSE OF US</small>
+    </section>
+
+    <!-- 8. Wishes & Always Tribute -->
+    <section class="finale-wishes" id="wishes-section">
+      <div class="finale-wishes__sticky" aria-hidden="true">
+        <canvas id="silk-waves"></canvas>
+      </div>
+      <div class="finale-wishes__inner">
+        <header class="finale-wishes__hero">
+          <small id="roman-date" class="eyebrow-gold"></small>
+          <h2 class="final-title mask-heading">Happy<br><span class="final-title__indent">Birthday.</span></h2>
+          <small class="eyebrow-muted">THE WISHES I CARRY FOR YOU</small>
+        </header>
+
+        <div class="wishes-stage" id="wishes-stage">
+          <div class="wishes-viewport">
+            <div id="wishes" class="wishes-list"></div>
+            <div class="wishes-dots" id="wishes-dots" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="goodbye" id="goodbye">
+          <span class="goodbye__edge" aria-hidden="true">CELEBRATING AN ETERNAL LIGHT</span>
+          <h2 class="goodbye__watermark" tabindex="0">Always.</h2>
+          <i class="goodbye__line" aria-hidden="true"></i>
+          <p class="goodbye__closing"><span id="closing"></span> <i>Always.</i></p>
+          <small class="goodbye__name" data-name></small>
+          <small id="roman-date-end" class="goodbye__date"></small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Finale Planetary Horizon Footer -->
+    <footer class="horizon-footer" id="horizon">
+      <canvas id="horizon-canvas" aria-hidden="true"></canvas>
+      <div class="horizon-footer__content">
+        <small class="eyebrow-muted">THE BEGINNING OF ALWAYS</small>
+        <h2 class="mask-heading" id="footer-heading">You are my favorite<br><i>adventure.</i></h2>
+        <i class="hairline-gold hairline-center"></i>
+        <p class="horizon-footer__name"><span data-name></span>.</p>
+        <small id="final-date" class="horizon-footer__date"></small>
+        <small class="horizon-footer__credit">MADE WITH LOVE BY <span id="footer-sender"></span></small>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lightbox" aria-label="Photo viewer">
+    <button id="close" type="button" aria-label="Close photo">×</button>
+    <button id="prev" type="button" aria-label="Previous photo">‹</button>
+    <figure class="lightbox__frame">
+      <img id="large-photo" alt="Gallery photo">
+      <figcaption id="lightbox-counter"></figcaption>
+    </figure>
+    <button id="next" type="button" aria-label="Next photo">›</button>
+  </dialog>
+</body>
+</html>
